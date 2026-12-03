@@ -1,0 +1,34 @@
+import os
+
+from opentelemetry import trace
+from opentelemetry.sdk.resources import Resource
+from opentelemetry.sdk.trace import TracerProvider
+from prometheus_client import Counter, Histogram
+
+SERVICE = "p10-context-assembly"
+tracer = trace.get_tracer(SERVICE, "1.0.0")
+assemblies_total = Counter("p10_assemblies", "Assembly outcomes by status", ["status"])
+decisions_total = Counter("p10_context_decisions", "Keep, truncate and drop decisions", ["action", "reason"])
+tokens_total = Counter("p10_context_tokens", "Estimated tokens by disposition", ["disposition"])
+source_attempts_total = Counter("p10_source_attempts", "Source fetch attempts by outcome", ["source", "outcome"])
+stage_seconds = Histogram(
+    "p10_stage_seconds",
+    "Duration of each assembler stage",
+    ["stage"],
+    buckets=(0.0005, 0.001, 0.005, 0.01, 0.05, 0.1, 0.25, 0.5, 1, 2, 5),
+)
+
+
+def configure_tracing():
+    provider = TracerProvider(resource=Resource.create({"service.name": SERVICE}))
+    trace.set_tracer_provider(provider)
+    endpoint = os.getenv("OTEL_EXPORTER_OTLP_ENDPOINT")
+    if not endpoint:
+        return provider
+    from opentelemetry.exporter.otlp.proto.http.trace_exporter import OTLPSpanExporter
+    from opentelemetry.sdk.trace.export import BatchSpanProcessor
+
+    provider.add_span_processor(
+        BatchSpanProcessor(OTLPSpanExporter(endpoint=f"{endpoint.rstrip('/')}/v1/traces"))
+    )
+    return provider
