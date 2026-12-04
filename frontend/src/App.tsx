@@ -8,6 +8,7 @@ import type { LucideIcon } from "lucide-react";
 import ContextBudget from "./ContextBudget";
 import Knowledge from "./Knowledge";
 import Quiz from "./Quiz";
+import BookLink from "./BookLink";
 import {
   allowedClassifications, clampBudget, formatStatus, outcomeHeadline, reasonLabel, validatePurpose, validateQuery,
 } from "./logic";
@@ -15,7 +16,7 @@ import type {
   Assembly, AssemblySummary, ApiOperation, Classification, CorpusItem, ScenarioSummary, Session, TenantBudget,
 } from "./types";
 
-const KNOWLEDGE_PAGES = ["About this Project", "Code Explained", "Tools & Frameworks", "Term Glossary", "API Explorer"];
+const KNOWLEDGE_PAGES = ["About this Project", "From the Book", "Code Explained", "Tools & Frameworks", "Term Glossary", "API Explorer"];
 const WRITER_ROLES = ["contributor", "steward"];
 const LAB = "Assembly Lab";
 
@@ -354,7 +355,8 @@ export default function App() {
           {KNOWLEDGE_PAGES.includes(page) && page !== "API Explorer" && (
             <Knowledge page={page} module={module} setModule={setModule} source={source} />
           )}
-          {page === "Check My Understanding" && <Quiz />}
+          {page === "From the Book" && <BookLink />}
+        {page === "Check My Understanding" && <Quiz />}
           <footer><span>P10 / Context Assembly Service</span><span>Learning project. Deterministic assembly; no model calls; no production certification.</span></footer>
         </main>
       </div>
