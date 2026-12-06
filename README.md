@@ -20,9 +20,8 @@ open http://127.0.0.1:5210                         # paste P10_API_KEY from .env
 - Jaeger traces: `http://127.0.0.1:16710`
 - Tests in containers: `docker compose --profile test run --rm tests` and `docker compose --profile test run --rm ui-tests`
 
-> **Verification status:** Docker Compose was **not run** for this project. The Docker engine in
-> the build workspace did not respond (`docker info` timed out), so the Compose files were written
-> but not executed. The services were verified natively instead. See `docs/verification.md`.
+> The original build ran natively while Docker was unavailable. Current isolated
+> fixture Compose/browser evidence is recorded in [the verification report](docs/verification.md).
 
 ## What you can see
 
@@ -88,7 +87,7 @@ TEST_DATABASE_URL="postgresql+asyncpg://USER:PASS@127.0.0.1:5432/p10_test" pytho
 cd frontend
 npm run build          # tsc --noEmit, then vite build
 npm test               # Vitest
-npm run test:e2e       # Playwright; needs P10_E2E_KEY and a running stack
+npm run test:e2e       # Playwright; needs P10_API_KEY and a running stack
 ```
 
 Vitest must run from a path without a colon. The Vitest and jsdom suites can fail when the
@@ -155,12 +154,12 @@ The [Compose CI workflow](.github/workflows/compose-ci.yml) runs on pull request
 pushes to `main`/`master`, and manual dispatch. It builds images, executes backend
 and frontend tests, starts a fresh fixture stack, and checks readiness, OpenAPI
 and Swagger through the UI proxy.
-Browser scenarios are not part of this project's baseline CI gate.
+This project also runs Playwright scenarios; install frontend dependencies and Chromium before running locally.
 
 Run the same checks from this project directory:
 
 ```bash
-python3 .github/scripts/compose_ci.py --project-id p10
+python3 .github/scripts/compose_ci.py --project-id p10 --browser
 ```
 
 CI generates temporary credentials from `.env.example`; it does not read or

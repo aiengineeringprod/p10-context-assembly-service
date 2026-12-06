@@ -1,5 +1,31 @@
 # Verification: P10 context assembly service
 
+## Current isolated fixture Compose release
+
+The 2026-12-06 working-tree campaign passed **92 backend, 14 frontend and 2
+browser tests**, with zero skipped tests. Images, readiness, 13-path OpenAPI,
+Swagger and owned-stack cleanup passed. The browser verified context assembly,
+budget truncation/drop decisions, injection quarantine, corpus storage/history,
+learning/source/API pages, seven-answer grading in each track and phone overflow.
+Twelve current README-linked captures are persisted.
+
+The menu/icon crash is fixed with one typed label/icon configuration and a
+component regression test. Browser authentication uses the CI-exported
+`P10_API_KEY`; missing credentials now fail instead of skipping.
+
+[Final report and sibling redacted logs](../../../quality/ci-checks/p10-browser-release/results.json).
+Source SHA-256: `1a123f62abe4f0ea608a03c540938dacc3ff397f3161a25e60b0e5cdf23f8604`.
+Owned namespace: `ci-p10-91f98090b667`.
+Repeat using the README's portable Compose CI command.
+Credentials are temporary and example-based; the real `.env` and existing
+databases/volumes were not changed. Hosted CI, clean-checkout reproduction,
+cloud deployment, collector query, larger evaluation/load and independent
+acceptance remain open. This deterministic assembly service makes no model calls.
+
+## Historical native verification
+
+The remaining sections describe the original native run, not this campaign.
+
 Date of run: 2026-12-03, on macOS (Darwin), native Python 3.14 and Node 26, Postgres 18 with pgvector
 on port 55435 (the project's native test cluster). Docker was not used (see below).
 

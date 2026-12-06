@@ -16,7 +16,14 @@ import type {
   Assembly, AssemblySummary, ApiOperation, Classification, CorpusItem, ScenarioSummary, Session, TenantBudget,
 } from "./types";
 
-const KNOWLEDGE_PAGES = ["About this Project", "From the Book", "Code Explained", "Tools & Frameworks", "Term Glossary", "API Explorer"];
+const KNOWLEDGE_PAGES: { label: string; icon: LucideIcon }[] = [
+  { label: "About this Project", icon: FileText },
+  { label: "From the Book", icon: BookOpen },
+  { label: "Code Explained", icon: Code2 },
+  { label: "Tools & Frameworks", icon: Layers },
+  { label: "Term Glossary", icon: BookOpen },
+  { label: "API Explorer", icon: Braces },
+];
 const WRITER_ROLES = ["contributor", "steward"];
 const LAB = "Assembly Lab";
 
@@ -179,7 +186,6 @@ export default function App() {
       <Icon size={17} /><span>{label}</span>{page === label && <span className="nav-indicator" />}
     </button>
   );
-  const knowledgeIcons: LucideIcon[] = [FileText, Code2, Layers, BookOpen, Braces];
   const ratio = budget ? Math.min(100, (budget.tokens_used / Math.max(1, budget.token_limit)) * 100) : 0;
 
   return (
@@ -191,7 +197,7 @@ export default function App() {
           <span className="nav-label">WORKSPACE</span>
           {nav(LAB, Sparkles)}{nav("Corpus", Database)}{nav("History", FileText)}
           <span className="nav-label knowledge-label"><BookOpen size={13} /> KNOWLEDGE BASE</span>
-          {KNOWLEDGE_PAGES.map((label, index) => nav(label, knowledgeIcons[index], true))}
+          {KNOWLEDGE_PAGES.map(({ label, icon }) => nav(label, icon, true))}
         </nav>
         <div className="sidebar-bottom">
           {nav("Check My Understanding", CircleHelp)}
@@ -352,7 +358,7 @@ export default function App() {
             </section>
           )}
 
-          {KNOWLEDGE_PAGES.includes(page) && page !== "API Explorer" && (
+          {KNOWLEDGE_PAGES.some(({ label }) => label === page) && page !== "API Explorer" && (
             <Knowledge page={page} module={module} setModule={setModule} source={source} />
           )}
           {page === "From the Book" && <BookLink />}
